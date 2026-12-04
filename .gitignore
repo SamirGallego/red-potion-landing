@@ -1,0 +1,9 @@
+# Herramientas locales
+.playwright-mcp/
+
+# Material de diseño fuente (pesado; la web usa las versiones de assets/)
+Inspiracion/
+
+# Sistema
+Thumbs.db
+.DS_Store

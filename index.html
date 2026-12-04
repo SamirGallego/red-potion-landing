@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Potion · Café de Finca El Jazmín</title>
+  <meta name="description" content="Café tostado 100 % arábica de Finca El Jazmín, Santuario, Risaralda. Y Cosecha Perdida, nuestro juego de plataformas sobre la recolección del café.">
+  <meta name="theme-color" content="#163A2C">
+  <meta property="og:title" content="Red Potion · Café de Finca El Jazmín">
+  <meta property="og:description" content="Una bolsa, tres efectos. Y un juego sobre la cosecha.">
+  <meta property="og:image" content="assets/label.webp">
+  <link rel="icon" href="assets/logo-cup.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Red Potion, inicio">
+      <img src="assets/logo-cup.svg" alt="" width="44" height="44">
+      <span>Red Potion</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#cafe">El café</a></li>
+        <li><a href="#finca">La finca</a></li>
+        <li><a href="#juego">Cosecha Perdida</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small" href="#comprar">Comprar</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="kicker"><img src="assets/px-bean-red.png" alt="" width="24" height="24">Café de Finca El Jazmín</p>
+        <h1 id="hero-title" class="wordmark">
+          <span class="wordmark__line">Red</span>
+          <span class="wordmark__line">Potion</span>
+        </h1>
+        <p class="hero__lede">Café tostado de Finca El Jazmín, en Santuario, Risaralda. Una bolsa con tres efectos y un juego para conocer de dónde viene.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#comprar">Comprar una bolsa</a>
+          <a class="btn btn--ghost" href="#juego">Jugar Cosecha Perdida</a>
+        </div>
+      </div>
+
+      <figure class="hero__item">
+        <div class="item-card" data-tilt>
+          <img src="assets/label.webp" width="1701" height="1701" alt="Etiqueta de Red Potion: café tostado 100 % arábica de Finca El Jazmín, presentada como la ficha de un objeto de videojuego.">
+        </div>
+      </figure>
+
+      <div class="ground" id="ground">
+        <div class="runner" aria-hidden="true"></div>
+        <div class="harvest-hud" aria-live="polite">
+          <span class="harvest-hud__count"><img src="assets/px-bean-red.png" class="px" width="20" height="20" alt=""> <span id="bean-count">0</span></span>
+          <span class="harvest-hud__hint" id="harvest-hint">Toca el suelo para saltar los granos verdes</span>
+        </div>
+        <button type="button" class="ground__jump" id="ground-jump" aria-label="Hacer saltar al campesino"></button>
+      </div>
+    </section>
+
+    <!-- ═══════════ ITEM STATS ═══════════ -->
+    <section class="stats" id="cafe" aria-labelledby="stats-title">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="stats-title">Ficha del objeto</h2>
+          <p>Arma tu bolsa aquí mismo: elige la molienda y cuántas quieres, y pídela por WhatsApp.</p>
+        </div>
+        <div class="drop">
+          <img class="drop__logo" src="assets/logo-cafe-light.svg" width="1203" height="794" alt="Red Potion, café: una taza verde de café humeante.">
+          <p class="drop__tag"><span>Nuevo objeto</span> $60.000 COP · 250 g</p>
+        </div>
+      </div>
+
+      <form class="stats__board" id="buy-form" aria-label="Personaliza y compra tu café">
+        <p class="board__title" id="comprar"><span>Arma tu poción</span><small>Lo marcado con <i class="edit-dot" aria-hidden="true"></i> lo eliges tú</small></p>
+
+        <fieldset class="slot slot--name is-editable">
+          <legend>Variedad</legend>
+          <div class="variety">
+            <img src="assets/ic-cherries.png" alt="" class="slot__icon">
+            <div>
+              <p class="slot__value" id="variety-name">Castillo</p>
+              <p class="slot__small">100 % arábica</p>
+            </div>
+          </div>
+          <div class="chips">
+            <label><input type="radio" name="variety" value="Castillo" checked><span>Castillo</span></label>
+            <label><input type="radio" name="variety" value="Caturra"><span>Caturra</span></label>
+            <label><input type="radio" name="variety" value="Bourbon"><span>Bourbon</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="slot slot--roast is-editable">
+          <legend>Nivel de tueste</legend>
+          <div class="roast" aria-hidden="true">
+            <span class="roast__end">Claro</span>
+            <ol class="roast__bar" id="roast-bar">
+              <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            </ol>
+            <span class="roast__end">Oscuro</span>
+          </div>
+          <div class="chips chips--roast">
+            <label><input type="radio" name="roast" value="Claro" data-level="2"><span>Claro</span></label>
+            <label><input type="radio" name="roast" value="Medio" data-level="4" checked><span>Medio</span></label>
+            <label><input type="radio" name="roast" value="Oscuro" data-level="6"><span>Oscuro</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="slot slot--process is-editable">
+          <legend>Proceso</legend>
+          <ul class="process">
+            <li><label><input type="radio" name="process" value="Lavado" checked><span><img src="assets/bean-washed.png" alt="">Lavado</span></label></li>
+            <li><label><input type="radio" name="process" value="Natural"><span><img src="assets/bean-natural.png" alt="">Natural</span></label></li>
+            <li><label><input type="radio" name="process" value="Honey"><span><img src="assets/bean-honey.png" alt="">Honey</span></label></li>
+          </ul>
+        </fieldset>
+
+        <div class="slot slot--notes">
+          <h3>Notas de sabor</h3>
+          <ul class="notes">
+            <li><img src="assets/ic-almond.png" alt="">Caramelo</li>
+            <li><img src="assets/ic-choc.png" alt="">Chocolate</li>
+          </ul>
+        </div>
+
+        <div class="slot slot--qty is-editable">
+          <h3 id="qty-label">Bolsas de 250 g</h3>
+          <div class="qty__ctrl" role="group" aria-labelledby="qty-label">
+            <button type="button" id="qty-minus" aria-label="Quitar una bolsa">−</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="qty-plus" aria-label="Añadir una bolsa">+</button>
+          </div>
+          <ol class="bag-slots" id="bag-slots" aria-hidden="true"></ol>
+        </div>
+
+        <fieldset class="slot slot--grind grind-pick is-editable">
+          <legend>Molienda</legend>
+          <div class="grind-pick__slots">
+            <label><input type="radio" name="grind" value="Grano" checked><span><img src="assets/grind-grain.png" alt="">Grano</span></label>
+            <label><input type="radio" name="grind" value="Gruesa"><span><img src="assets/grind-coarse.png" alt="">Gruesa</span></label>
+            <label><input type="radio" name="grind" value="Media"><span><img src="assets/grind-medium.png" alt="">Media</span></label>
+            <label><input type="radio" name="grind" value="Fina"><span><img src="assets/grind-fine.png" alt="">Fina</span></label>
+          </div>
+          <div class="grind-info" id="grind-info" aria-live="polite">
+            <img id="grind-info-img" src="assets/grind-grain.png" alt="" width="74" height="76">
+            <div>
+              <p class="grind-info__title" id="grind-info-title">Grano entero</p>
+              <p class="grind-info__for" id="grind-info-for">Para moler en casa</p>
+              <p class="grind-info__tip" id="grind-info-tip">Muele justo antes de preparar: así se conserva mejor el aroma.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="slot slot--buy">
+          <dl class="summary">
+            <div><dt>Tu pedido</dt><dd><span id="sum-qty">1 bolsa de 250 g</span><br><span id="sum-detail">Castillo · Tueste medio · Lavado · Molienda grano</span></dd></div>
+            <div><dt>Total</dt><dd><span id="price">$60.000</span> COP</dd></div>
+          </dl>
+          <div class="slot--buy__action">
+            <button class="btn btn--block" type="submit">Pedir por WhatsApp</button>
+            <p class="buy__note">Te escribimos para confirmar envío y forma de pago.</p>
+          </div>
+        </div>
+      </form>
+
+      <ul class="effects" aria-label="Efectos">
+        <li class="effect">
+          <img src="assets/ic-focus.png" alt="">
+          <div>
+            <h3>Focus buff</h3>
+            <p>Para la mañana de trabajo largo o el examen que viene.</p>
+          </div>
+        </li>
+        <li class="effect">
+          <img src="assets/ic-shield.png" alt="">
+          <div>
+            <h3>Sleep shield</h3>
+            <p>Escudo contra el sueño de las tres de la tarde.</p>
+          </div>
+        </li>
+        <li class="effect">
+          <img src="assets/ic-turbo.png" alt="">
+          <div>
+            <h3>Turbo mode</h3>
+            <p>Un espresso corto y ya vas por el nivel siete.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ═══════════ FINCA ═══════════ -->
+    <section class="finca" id="finca" aria-labelledby="finca-title">
+      <div class="finca__art">
+        <img src="assets/finca.webp" width="1031" height="1031" loading="lazy" alt="Ilustración en pixel art de la casa de Finca El Jazmín, con tejado de barro, corredor de macetas y café secándose al sol en el patio.">
+        <ul class="hotspots" aria-label="Rincones de la finca">
+          <li class="hotspot" style="--x: 72%; --y: 9%">
+            <button type="button" aria-expanded="false" aria-controls="hs-montana"><span class="sr">El cafetal</span></button>
+            <div class="hotspot__card" id="hs-montana" role="note">
+              <h3>El cafetal</h3>
+              <p>A 1.700 metros, entre la niebla de la mañana. La altura hace que el grano madure despacio y gane dulzor.</p>
+            </div>
+          </li>
+          <li class="hotspot" style="--x: 22%; --y: 16%">
+            <button type="button" aria-expanded="false" aria-controls="hs-tejado"><span class="sr">El tejado</span></button>
+            <div class="hotspot__card" id="hs-tejado" role="note">
+              <h3>Tejado de barro</h3>
+              <p>Teja cocida de la región. Mantiene fresca la casa donde se guarda el café ya seco.</p>
+            </div>
+          </li>
+          <li class="hotspot" style="--x: 34%; --y: 47%">
+            <button type="button" aria-expanded="false" aria-controls="hs-corredor"><span class="sr">El corredor</span></button>
+            <div class="hotspot__card" id="hs-corredor" role="note">
+              <h3>El corredor</h3>
+              <p>Macetas, bancas y el sitio donde se descansa después de la recolección. Aquí se escogen a mano los granos defectuosos.</p>
+            </div>
+          </li>
+          <li class="hotspot" style="--x: 62%; --y: 78%">
+            <button type="button" aria-expanded="false" aria-controls="hs-patio"><span class="sr">El patio de secado</span></button>
+            <div class="hotspot__card" id="hs-patio" role="note">
+              <h3>Patio de secado</h3>
+              <p>El grano lavado se extiende al sol y se revuelve varias veces al día hasta que queda listo para trillar.</p>
+            </div>
+          </li>
+          <li class="hotspot" style="--x: 90%; --y: 44%">
+            <button type="button" aria-expanded="false" aria-controls="hs-jardin"><span class="sr">El jardín</span></button>
+            <div class="hotspot__card" id="hs-jardin" role="note">
+              <h3>Plátano y sombrío</h3>
+              <p>Los árboles de sombra protegen al cafeto del sol fuerte y le dan casa a los pájaros.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="finca__tip">Toca los puntos para recorrer la finca.</p>
+      </div>
+      <div class="finca__card">
+        <div class="finca__map">
+          <img src="assets/map.png" alt="Mapa de Colombia con Risaralda marcado" width="159" height="258" loading="lazy">
+        </div>
+        <div class="finca__text">
+          <h2 id="finca-title">Finca El Jazmín</h2>
+          <dl class="origin">
+            <div><dt>Municipio</dt><dd>Santuario, Risaralda</dd></div>
+            <div><dt>Altura</dt><dd>1.700 m s. n. m.</dd></div>
+            <div><dt>País</dt><dd><img src="assets/flag.png" alt="" width="20" height="20"> Colombia</dd></div>
+          </dl>
+          <p>En el cafetal se cosecha a mano, planta por planta, y solo se escoge el grano maduro. El verde se deja para después. Es un oficio que las familias de la montaña aprenden de generación en generación, y es la misma regla que sigue el campesino de nuestro juego.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ JUEGO ═══════════ -->
+    <section class="game" id="juego" aria-labelledby="game-title">
+      <div class="game__head">
+        <h2 id="game-title" class="game__title">Cosecha Perdida</h2>
+        <p>Nuestro juego de plataformas en pixel art. Un campesino caficultor recupera su cosecha, grano a grano, a lo largo de siete niveles.</p>
+      </div>
+
+      <div class="game__layout">
+        <div class="gallery">
+          <div class="cabinet">
+            <img class="gallery__main" decoding="async" id="shot-main" src="assets/shot-1.png" width="1280" height="720" loading="lazy" alt="Cosecha Perdida, nivel 4 de 7: el campesino salta entre pinchos, resortes y una araña colgante mientras busca granos rojos.">
+          </div>
+          <div class="gallery__thumbs" role="group" aria-label="Capturas del juego">
+            <button type="button" class="is-active" data-src="assets/shot-1.png" data-alt="Cosecha Perdida, nivel 4 de 7: el campesino salta entre pinchos, resortes y una araña colgante mientras busca granos rojos." aria-pressed="true">
+              <img src="assets/shot-1.png" alt="Nivel 4" width="1280" height="720" loading="lazy">
+            </button>
+            <button type="button" data-src="assets/shot-2.png" data-alt="Cosecha Perdida, nivel 1 de 7: plataformas verdes, un grano rojo flotando y lianas colgando del techo de ladrillo." aria-pressed="false">
+              <img src="assets/shot-2.png" alt="Nivel 1" width="1280" height="720" loading="lazy">
+            </button>
+            <button type="button" data-src="assets/portada_630x500.png" data-alt="Portada de Cosecha Perdida: recupera los granos, esquiva las trampas." aria-pressed="false">
+              <img src="assets/portada_630x500.png" alt="Portada" width="630" height="500" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <aside class="game__side">
+          <div class="download">
+            <a class="btn btn--block" href="https://la-fonda-electrica.itch.io/cosecha-perdida" target="_blank" rel="noopener">Descargar gratis en itch.io</a>
+            <p class="download__meta">Para Windows. Se juega con teclado o control, en pocos minutos.</p>
+          </div>
+
+          <h3>Cómo se juega</h3>
+          <ul class="rules">
+            <li><img src="assets/px-bean-red.png" class="px" width="32" height="32" alt="">Recoge todos los granos rojos para pasar al siguiente nivel.</li>
+            <li><img src="assets/px-bean-green.png" class="px" width="32" height="32" alt="">El grano verde no está maduro: como en la recolección real, no sirve y te vuelve lento unos segundos.</li>
+            <li><img src="assets/px-spike.png" class="px" width="32" height="32" alt="">Esquiva pinchos y bloques que caen. Aprovecha resortes y plataformas móviles.</li>
+            <li><img src="assets/px-clock.png" class="px" width="32" height="32" alt="">Cada muerte y cada segundo cuentan: la tabla guarda tus cinco mejores partidas.</li>
+          </ul>
+
+          <table class="controls">
+            <caption>Controles</caption>
+            <thead><tr><th scope="col">Acción</th><th scope="col">Teclado</th><th scope="col">Control</th></tr></thead>
+            <tbody>
+              <tr><td>Moverse</td><td><kbd>A</kbd> <kbd>D</kbd></td><td>Palanca o cruceta</td></tr>
+              <tr><td>Saltar</td><td><kbd>Espacio</kbd> <kbd>W</kbd></td><td>A, B, X o Y</td></tr>
+              <tr><td>Pausa</td><td><kbd>P</kbd> <kbd>Esc</kbd></td><td>Start</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="assets/logo-cafe-light.svg" alt="Red Potion, café" width="180" height="119">
+      <p><strong>Red Potion</strong><br>Café de Finca El Jazmín, Santuario, Risaralda.</p>
+    </div>
+    <p class="footer__credits">Cosecha Perdida es un juego de La Fonda Eléctrica Studio, hecho con Godot Engine.</p>
+    <a href="#top" class="footer__top">Volver arriba</a>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
